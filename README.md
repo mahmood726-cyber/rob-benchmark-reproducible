@@ -25,6 +25,8 @@ Result (2 Nov 2026, baseimage, R 4.6.0, Node v24.13.0): corrected page **2,743 o
 file, see below); planted defects **4 of 4** rejected on each page; gate counts equal `expected/paper_values.json`; GATE PASS.
 The pre-registered code itself (commit 236505b, run unchanged) gave **2,731 of 2,740** on the original page and stopped at
 planted defect PD2 (`results/prereg_run/`, PREREG A3). Checks by group: `results/<variant>/checks_by_group.csv`.
+Fresh copy: `git archive` of commit 00276f7 unpacked outside the lane and `Rscript --no-environ R/validate.R` run there: the same
+counts, GATE PASS, exit 0, and `verify_archive.py` 55 files, 0 problems (`results/fresh_copy_validate.log`).
 
 ## Population (kinds before counts)
 
@@ -95,7 +97,9 @@ reach "high". Both can only under-state risk until the reviewer overrides them. 
 | harness/ | `load_page.cjs` (runs the page's `<script src>` files in a Node vm with `window`), `predict.cjs` |
 | R/ | `common.R`, `analysis.R`, `build_values.R`, `validate.R`, `make_tables.R` |
 | results/original, results/fixed | per-record predictions, Node metrics, D5 check, gate checks, tables |
-| results/prereg_run/ | logs of the pre-registered code (commit 236505b) run unchanged |
+| results/prereg_run/ | logs of the pre-registered code (commit 236505b) run unchanged (lane path replaced by `<prereg_run>`) |
+| results/spec_*_fix.log | allmeta `rob/tests/rob_core_spec.mjs` before (3 failures) and after the fix (all pass) |
+| results/validate_run.log, results/fresh_copy_validate.log | the final gate run in the lane and in a fresh copy |
 | expected/paper_values.json | every reported number, both pages, and the gate counts |
 | MANIFEST.sha256, verify_archive.py | inventory and its checker (`python -I verify_archive.py`) |
 

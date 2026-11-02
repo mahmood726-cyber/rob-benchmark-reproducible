@@ -1,0 +1,29 @@
+ok - computer-generated -> sequence low (got "low", want "low")
+ok - opaque sealed envelopes -> allocation low (got "low", want "low")
+ok - blinded participants -> performance low (got "low", want "low")
+ok - blinded assessors -> detection low (got "low", want "low")
+ok - ITT/no loss -> attrition low (got "low", want "low")
+ok - registered/pre-specified -> reporting low (got "low", want "low")
+ok - low-risk RCT -> RoB2 overall low (got "low", want "low")
+ok - D1 carries a supporting sentence
+ok - D1 sentence mentions the cue it keyed on
+ok - alternation/date of birth -> sequence high (got "high", want "high")
+ok - open-label/no blinding -> performance high (got "high", want "high")
+ok - negated blinding not read as low
+FAIL: participants were not blinded -> performance not low
+FAIL: participants were not blinded -> performance high (got "low", want "high")
+FAIL: participants and staff not blinded -> performance high (got "low", want "high")
+ok - participants blinded (no negation) stays low (got "low", want "low")
+ok - no method described -> unclear (got "unclear", want "unclear")
+ok - unclear has low confidence
+ok - maps sequence (got "sequence", want "sequence")
+ok - maps allocation (got "allocation", want "allocation")
+ok - maps detection (got "detection", want "detection")
+ok - maps attrition (got "attrition", want "attrition")
+ok - ROBINS-I returns 7 domains + overall
+ok - ROBINS-I overall in scale
+ok - all low -> low (got "low", want "low")
+ok - any high -> high (got "high", want "high")
+ok - any some -> some (got "some", want "some")
+
+3 FAILURES

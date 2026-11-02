@@ -1,0 +1,1355 @@
+{
+  "inputs": {
+    "allmeta_commit": "72fe82d31b63b7ff3b2a1c8f32d864ae59d9e3d1",
+    "robbr_hf_commit": "690b5351baae2afb90a0911b496ca902108352c6",
+    "fix_branch": "f1000/p39-rob",
+    "files": {
+      "app/original/rob/index.html": "1007fb80848542ef8133c46e0f0dedb66741aa507cc34cef5cd8e80d3a1d90c9",
+      "app/original/shared/rob-core.js": "f91bc3876d1cc12f768e54da13f1a01ec84901c0488983869216f483ca2f9761",
+      "app/original/shared/ma-studies-v1.js": "9614f296f7219fe037fd825e15c475c211504d48c2ee7b86f8bae6029bc4db47",
+      "app/fixed/rob/index.html": "1007fb80848542ef8133c46e0f0dedb66741aa507cc34cef5cd8e80d3a1d90c9",
+      "app/fixed/shared/rob-core.js": "af85e829e7f8741d9144fe27d3282c9fd54bd653eace725da0960ec7c87d8ba6",
+      "app/fixed/shared/ma-studies-v1.js": "9614f296f7219fe037fd825e15c475c211504d48c2ee7b86f8bae6029bc4db47",
+      "corpus/Main_task_Cochrane_test_RobotReviewer_subset.json.gz": "be2a75336c479c995e9c7c49792e346d722daae2f494ee7d04006e10239593fb",
+      "corpus/Main_task_Cochrane_test.json.gz": "4f118322ca4f6dd4e259ac2d7ee25bf5c55b4501ddc41622852cb70e3db8c25f",
+      "original_benchmark/rob-benchmark-results.json": "2f45b0def3a346465bdb6cd2759ce88a76d78ad07474503ffe615ee80c7432ce",
+      "original_benchmark/robotreviewer-baseline.json": "259435d693dc7be6632e665da9c3dee3e5c773509f6ac1a4113dca7b47ab4f90",
+      "original_benchmark/run_rob_benchmark.mjs": "3adf9c839ba0387f73e2baf8dacfd4dfc32cb9d663c546e37e12894b8753c98d"
+    },
+    "note": "Table 8 values: RoBBR paper arXiv:2411.18831v2; percentages"
+  },
+  "original": {
+    "h2h": {
+      "gold_matches_prediction_file": true,
+      "population": {
+        "records": 99,
+        "papers": 69,
+        "kinds": {
+          "K1_included": 99,
+          "K2_refused_by_domain_map": 0,
+          "K3_mapped_outside_scored_set": 0,
+          "K4_invalid_label": 0,
+          "K5_empty_full_text_within_K1": 0
+        },
+        "included_papers": 69,
+        "per_domain": {
+          "allocation": {
+            "n": 32,
+            "papers": 32,
+            "labels": {
+              "low": 15,
+              "high": 3,
+              "unclear": 14
+            }
+          },
+          "detection": {
+            "n": 19,
+            "papers": 19,
+            "labels": {
+              "low": 8,
+              "high": 4,
+              "unclear": 7
+            }
+          },
+          "performance": {
+            "n": 18,
+            "papers": 18,
+            "labels": {
+              "low": 4,
+              "high": 7,
+              "unclear": 7
+            }
+          },
+          "sequence": {
+            "n": 30,
+            "papers": 30,
+            "labels": {
+              "low": 22,
+              "high": 2,
+              "unclear": 6
+            }
+          }
+        },
+        "K2_bias_strings": [],
+        "K3_bias_strings": [],
+        "K4_bias_strings": []
+      },
+      "perDomain": {
+        "allocation": {
+          "n": 32,
+          "tp": 6,
+          "fp": 3,
+          "tn": 14,
+          "fn": 9,
+          "accuracy": 0.625,
+          "sensitivity_low": 0.4,
+          "specificity_low": 0.823529411764706,
+          "precision_low": 0.666666666666667,
+          "precision_nonlow": 0.608695652173913,
+          "f1_low": 0.5,
+          "f1_nonlow": 0.7,
+          "macroF1": 0.6,
+          "kappa": 0.228915662650602,
+          "accuracy_ci": [
+            0.452544073530775,
+            0.770661126905458
+          ],
+          "macroF1_ci": [
+            0.423117709437964,
+            0.75
+          ],
+          "kappa_ci": [
+            -0.0726757275077128,
+            0.516981132075472
+          ],
+          "kappa_boot_na": 0
+        },
+        "detection": {
+          "n": 19,
+          "tp": 1,
+          "fp": 1,
+          "tn": 10,
+          "fn": 7,
+          "accuracy": 0.578947368421053,
+          "sensitivity_low": 0.125,
+          "specificity_low": 0.909090909090909,
+          "precision_low": 0.5,
+          "precision_nonlow": 0.588235294117647,
+          "f1_low": 0.2,
+          "f1_nonlow": 0.714285714285714,
+          "macroF1": 0.457142857142857,
+          "kappa": 0.0379746835443037,
+          "accuracy_ci": [
+            0.36275903534255,
+            0.768581087175457
+          ],
+          "macroF1_ci": [
+            0.269230769230769,
+            0.68013468013468
+          ],
+          "kappa_ci": [
+            -0.266666666666666,
+            0.377049180327869
+          ],
+          "kappa_boot_na": 0
+        },
+        "performance": {
+          "n": 18,
+          "tp": 2,
+          "fp": 1,
+          "tn": 13,
+          "fn": 2,
+          "accuracy": 0.833333333333333,
+          "sensitivity_low": 0.5,
+          "specificity_low": 0.928571428571429,
+          "precision_low": 0.666666666666667,
+          "precision_nonlow": 0.866666666666667,
+          "f1_low": 0.571428571428572,
+          "f1_nonlow": 0.896551724137931,
+          "macroF1": 0.733990147783251,
+          "kappa": 0.470588235294118,
+          "accuracy_ci": [
+            0.607779618960843,
+            0.941634231941385
+          ],
+          "macroF1_ci": [
+            0.419354838709677,
+            1
+          ],
+          "kappa_ci": [
+            -0.0975609756097561,
+            1
+          ],
+          "kappa_boot_na": 4
+        },
+        "sequence": {
+          "n": 30,
+          "tp": 15,
+          "fp": 1,
+          "tn": 7,
+          "fn": 7,
+          "accuracy": 0.733333333333333,
+          "sensitivity_low": 0.681818181818182,
+          "specificity_low": 0.875,
+          "precision_low": 0.9375,
+          "precision_nonlow": 0.5,
+          "f1_low": 0.789473684210526,
+          "f1_nonlow": 0.636363636363636,
+          "macroF1": 0.712918660287081,
+          "kappa": 0.44954128440367,
+          "accuracy_ci": [
+            0.555520383048111,
+            0.858173366804037
+          ],
+          "macroF1_ci": [
+            0.523809523809524,
+            0.866086309523809
+          ],
+          "kappa_ci": [
+            0.152502398464983,
+            0.733747447243022
+          ],
+          "kappa_boot_na": 0
+        }
+      },
+      "avgMacroF1": 0.626012916303297,
+      "avgMacroF1_ci": [
+        0.509759975420451,
+        0.717391429961261
+      ]
+    },
+    "full": {
+      "gold_matches_prediction_file": true,
+      "population": {
+        "records": 906,
+        "papers": 127,
+        "kinds": {
+          "K1_included": 793,
+          "K2_refused_by_domain_map": 113,
+          "K3_mapped_outside_scored_set": 0,
+          "K4_invalid_label": 0,
+          "K5_empty_full_text_within_K1": 0
+        },
+        "included_papers": 127,
+        "per_domain": {
+          "sequence": {
+            "n": 125,
+            "papers": 123,
+            "labels": {
+              "low": 82,
+              "high": 18,
+              "unclear": 25
+            }
+          },
+          "allocation": {
+            "n": 125,
+            "papers": 123,
+            "labels": {
+              "low": 63,
+              "high": 18,
+              "unclear": 44
+            }
+          },
+          "performance": {
+            "n": 126,
+            "papers": 99,
+            "labels": {
+              "low": 42,
+              "high": 50,
+              "unclear": 34
+            }
+          },
+          "detection": {
+            "n": 161,
+            "papers": 120,
+            "labels": {
+              "low": 93,
+              "high": 28,
+              "unclear": 40
+            }
+          },
+          "attrition": {
+            "n": 137,
+            "papers": 126,
+            "labels": {
+              "low": 98,
+              "high": 19,
+              "unclear": 20
+            }
+          },
+          "reporting": {
+            "n": 119,
+            "papers": 118,
+            "labels": {
+              "low": 98,
+              "high": 5,
+              "unclear": 16
+            }
+          }
+        },
+        "K2_bias_strings": {
+          "baseline characteristics": 20,
+          "baseline characteristics similar": 1,
+          "baseline comparison concerns": 2,
+          "baseline imbalance": 8,
+          "baseline outcome measurements": 7,
+          "baseline outcome measurements similar": 1,
+          "baseline outcome measurements similar non-rct": 6,
+          "comparability of characteristics": 8,
+          "comparability with rcts randomizing participants": 4,
+          "intervention unlikely to affect data collection": 1,
+          "intervention unlikely to affect data collection (its)": 3,
+          "knowledge of the allocated interventions adequately prevented": 1,
+          "knowledge of the allocated interventions adequately prevented (its)": 3,
+          "loss of clusters": 11,
+          "measurement of outcomes (prospective observational studies)": 3,
+          "protection against contamination": 1,
+          "protection against contamination non-rcts": 6,
+          "recruitment bias": 13,
+          "recruitment bias (for cluster rcts)": 7,
+          "selection of participants into the study (prospective observational studies)": 3,
+          "selective recruitment of participants (cluster-rcts)": 1,
+          "study adequately protected against contamination": 2,
+          "were baseline outcome measurements similar": 1
+        },
+        "K3_bias_strings": [],
+        "K4_bias_strings": []
+      },
+      "perDomain": {
+        "sequence": {
+          "n": 125,
+          "tp": 59,
+          "fp": 6,
+          "tn": 37,
+          "fn": 23,
+          "accuracy": 0.768,
+          "sensitivity_low": 0.719512195121951,
+          "specificity_low": 0.86046511627907,
+          "precision_low": 0.907692307692308,
+          "precision_nonlow": 0.616666666666667,
+          "f1_low": 0.802721088435374,
+          "f1_nonlow": 0.718446601941748,
+          "macroF1": 0.760583845188561,
+          "kappa": 0.530136098509397,
+          "accuracy_ci": [
+            0.686686653431861,
+            0.833332295540476
+          ],
+          "acc3way": 0.616,
+          "kappa3way": 0.321036550865678,
+          "macroF1_ci": [
+            0.678697354096624,
+            0.830916112541477
+          ],
+          "kappa_ci": [
+            0.38016259268128,
+            0.666009235532963
+          ],
+          "kappa_boot_na": 0
+        },
+        "allocation": {
+          "n": 125,
+          "tp": 30,
+          "fp": 6,
+          "tn": 56,
+          "fn": 33,
+          "accuracy": 0.688,
+          "sensitivity_low": 0.476190476190476,
+          "specificity_low": 0.903225806451613,
+          "precision_low": 0.833333333333333,
+          "precision_nonlow": 0.629213483146067,
+          "f1_low": 0.606060606060606,
+          "f1_nonlow": 0.741721854304636,
+          "macroF1": 0.673891230182621,
+          "kappa": 0.378109452736318,
+          "accuracy_ci": [
+            0.602198244259929,
+            0.76259116770574
+          ],
+          "acc3way": 0.52,
+          "kappa3way": 0.222717380039382,
+          "macroF1_ci": [
+            0.585983041865395,
+            0.751589825119237
+          ],
+          "kappa_ci": [
+            0.227969087466997,
+            0.51546667503538
+          ],
+          "kappa_boot_na": 0
+        },
+        "performance": {
+          "n": 126,
+          "tp": 17,
+          "fp": 8,
+          "tn": 76,
+          "fn": 25,
+          "accuracy": 0.738095238095238,
+          "sensitivity_low": 0.404761904761905,
+          "specificity_low": 0.904761904761905,
+          "precision_low": 0.68,
+          "precision_nonlow": 0.752475247524752,
+          "f1_low": 0.507462686567164,
+          "f1_nonlow": 0.821621621621622,
+          "macroF1": 0.664542154094393,
+          "kappa": 0.344370860927152,
+          "accuracy_ci": [
+            0.655097965339528,
+            0.807004051573711
+          ],
+          "acc3way": 0.484126984126984,
+          "kappa3way": 0.248348017621145,
+          "macroF1_ci": [
+            0.568455255993677,
+            0.751290616459156
+          ],
+          "kappa_ci": [
+            0.167200978293543,
+            0.507967324130216
+          ],
+          "kappa_boot_na": 0
+        },
+        "detection": {
+          "n": 161,
+          "tp": 39,
+          "fp": 18,
+          "tn": 50,
+          "fn": 54,
+          "accuracy": 0.552795031055901,
+          "sensitivity_low": 0.419354838709677,
+          "specificity_low": 0.735294117647059,
+          "precision_low": 0.684210526315789,
+          "precision_nonlow": 0.480769230769231,
+          "f1_low": 0.52,
+          "f1_nonlow": 0.581395348837209,
+          "macroF1": 0.550697674418605,
+          "kappa": 0.144375553587245,
+          "accuracy_ci": [
+            0.475653247208122,
+            0.62747614828268
+          ],
+          "acc3way": 0.422360248447205,
+          "kappa3way": 0.105341778202677,
+          "macroF1_ci": [
+            0.477256543765832,
+            0.626632027610943
+          ],
+          "kappa_ci": [
+            0.0168305034256777,
+            0.283236619704181
+          ],
+          "kappa_boot_na": 0
+        },
+        "attrition": {
+          "n": 137,
+          "tp": 52,
+          "fp": 21,
+          "tn": 18,
+          "fn": 46,
+          "accuracy": 0.510948905109489,
+          "sensitivity_low": 0.530612244897959,
+          "specificity_low": 0.461538461538462,
+          "precision_low": 0.712328767123288,
+          "precision_nonlow": 0.28125,
+          "f1_low": 0.608187134502924,
+          "f1_nonlow": 0.349514563106796,
+          "macroF1": 0.47885084880486,
+          "kappa": -0.00657966882333571,
+          "accuracy_ci": [
+            0.428093724335905,
+            0.593206821860647
+          ],
+          "acc3way": 0.45985401459854,
+          "kappa3way": 0.0200096665055583,
+          "macroF1_ci": [
+            0.400827423167849,
+            0.559962256277126
+          ],
+          "kappa_ci": [
+            -0.156192993334529,
+            0.146917098865143
+          ],
+          "kappa_boot_na": 0
+        },
+        "reporting": {
+          "n": 119,
+          "tp": 62,
+          "fp": 12,
+          "tn": 9,
+          "fn": 36,
+          "accuracy": 0.596638655462185,
+          "sensitivity_low": 0.63265306122449,
+          "specificity_low": 0.428571428571429,
+          "precision_low": 0.837837837837838,
+          "precision_nonlow": 0.2,
+          "f1_low": 0.72093023255814,
+          "f1_nonlow": 0.272727272727273,
+          "macroF1": 0.496828752642706,
+          "kappa": 0.0422535211267606,
+          "accuracy_ci": [
+            0.506812191645833,
+            0.680421013013288
+          ],
+          "acc3way": 0.588235294117647,
+          "kappa3way": 0.0661434977578477,
+          "macroF1_ci": [
+            0.407960199004975,
+            0.58728323699422
+          ],
+          "kappa_ci": [
+            -0.111865759059786,
+            0.206391942438454
+          ],
+          "kappa_boot_na": 0
+        }
+      },
+      "avgMacroF1": 0.604232417555291,
+      "avgMacroF1_ci": [
+        0.568049479909945,
+        0.63570235575655
+      ]
+    },
+    "overlap": {
+      "h2h_papers_in_full": 69,
+      "h2h_records_in_full": 99
+    },
+    "comparison": {
+      "RobotReviewer": {
+        "diff_allocation": -15,
+        "diff_detection": 6.61428571428571,
+        "diff_performance": 29.5990147783251,
+        "diff_sequence": 2.39186602870814,
+        "diff_avg": 5.90129163032974,
+        "app_avg_inside_published_ci": true,
+        "published_avg_inside_app_ci": true,
+        "domains_app_lower": "allocation",
+        "domains_published_point_inside_app_ci": [
+          "allocation",
+          "detection",
+          "performance",
+          "sequence"
+        ],
+        "beats_wording_allowed": false
+      },
+      "GPT-4o": {
+        "diff_allocation": -23.6,
+        "diff_detection": -13.3857142857143,
+        "diff_performance": 31.4990147783251,
+        "diff_sequence": -6.50813397129185,
+        "diff_avg": -2.99870836967025,
+        "app_avg_inside_published_ci": true,
+        "published_avg_inside_app_ci": true,
+        "domains_app_lower": [
+          "allocation",
+          "detection",
+          "sequence"
+        ],
+        "domains_published_point_inside_app_ci": [
+          "detection",
+          "sequence"
+        ],
+        "beats_wording_allowed": false
+      },
+      "Claude-Sonnet-3.5": {
+        "diff_allocation": -17,
+        "diff_detection": -36.7857142857143,
+        "diff_performance": 31.4990147783251,
+        "diff_sequence": 2.49186602870815,
+        "diff_avg": -4.89870836967025,
+        "app_avg_inside_published_ci": true,
+        "published_avg_inside_app_ci": true,
+        "domains_app_lower": [
+          "allocation",
+          "detection"
+        ],
+        "domains_published_point_inside_app_ci": "sequence",
+        "beats_wording_allowed": false
+      },
+      "n_match_table8": true
+    },
+    "d5": {
+      "judge_verdicts": {
+        "D1": [
+          "high",
+          "low",
+          "some"
+        ],
+        "D2": [
+          "high",
+          "low",
+          "some"
+        ],
+        "D3": [
+          "low",
+          "some"
+        ],
+        "D4": [
+          "high",
+          "low",
+          "some"
+        ],
+        "D5": [
+          "high",
+          "low",
+          "some"
+        ]
+      },
+      "prefill_reachable": {
+        "D1": [
+          "high",
+          "low",
+          "some"
+        ],
+        "D2": [
+          "high",
+          "low",
+          "some"
+        ],
+        "D3": [
+          "low",
+          "some"
+        ],
+        "D4": [
+          "low",
+          "some"
+        ],
+        "D5": [
+          "high",
+          "low",
+          "some"
+        ]
+      },
+      "observed_full_test": {
+        "D1": {
+          "high": 9,
+          "low": 33,
+          "some": 85
+        },
+        "D2": {
+          "high": 8,
+          "low": 42,
+          "some": 77
+        },
+        "D3": {
+          "low": 69,
+          "some": 58
+        },
+        "D4": {
+          "low": 43,
+          "some": 84
+        },
+        "D5": {
+          "high": 6,
+          "low": 78,
+          "some": 43
+        },
+        "overall": {
+          "high": 22,
+          "low": 8,
+          "some": 97
+        }
+      },
+      "papers": 127,
+      "controls_ok": 12,
+      "controls_total": 12,
+      "d5_judge_distinct": 3,
+      "d5_observed_distinct": 3
+    }
+  },
+  "fixed": {
+    "h2h": {
+      "gold_matches_prediction_file": true,
+      "population": {
+        "records": 99,
+        "papers": 69,
+        "kinds": {
+          "K1_included": 99,
+          "K2_refused_by_domain_map": 0,
+          "K3_mapped_outside_scored_set": 0,
+          "K4_invalid_label": 0,
+          "K5_empty_full_text_within_K1": 0
+        },
+        "included_papers": 69,
+        "per_domain": {
+          "allocation": {
+            "n": 32,
+            "papers": 32,
+            "labels": {
+              "low": 15,
+              "high": 3,
+              "unclear": 14
+            }
+          },
+          "detection": {
+            "n": 19,
+            "papers": 19,
+            "labels": {
+              "low": 8,
+              "high": 4,
+              "unclear": 7
+            }
+          },
+          "performance": {
+            "n": 18,
+            "papers": 18,
+            "labels": {
+              "low": 4,
+              "high": 7,
+              "unclear": 7
+            }
+          },
+          "sequence": {
+            "n": 30,
+            "papers": 30,
+            "labels": {
+              "low": 22,
+              "high": 2,
+              "unclear": 6
+            }
+          }
+        },
+        "K2_bias_strings": [],
+        "K3_bias_strings": [],
+        "K4_bias_strings": []
+      },
+      "perDomain": {
+        "allocation": {
+          "n": 32,
+          "tp": 6,
+          "fp": 3,
+          "tn": 14,
+          "fn": 9,
+          "accuracy": 0.625,
+          "sensitivity_low": 0.4,
+          "specificity_low": 0.823529411764706,
+          "precision_low": 0.666666666666667,
+          "precision_nonlow": 0.608695652173913,
+          "f1_low": 0.5,
+          "f1_nonlow": 0.7,
+          "macroF1": 0.6,
+          "kappa": 0.228915662650602,
+          "accuracy_ci": [
+            0.452544073530775,
+            0.770661126905458
+          ],
+          "macroF1_ci": [
+            0.423117709437964,
+            0.75
+          ],
+          "kappa_ci": [
+            -0.0726757275077128,
+            0.516981132075472
+          ],
+          "kappa_boot_na": 0
+        },
+        "detection": {
+          "n": 19,
+          "tp": 1,
+          "fp": 1,
+          "tn": 10,
+          "fn": 7,
+          "accuracy": 0.578947368421053,
+          "sensitivity_low": 0.125,
+          "specificity_low": 0.909090909090909,
+          "precision_low": 0.5,
+          "precision_nonlow": 0.588235294117647,
+          "f1_low": 0.2,
+          "f1_nonlow": 0.714285714285714,
+          "macroF1": 0.457142857142857,
+          "kappa": 0.0379746835443037,
+          "accuracy_ci": [
+            0.36275903534255,
+            0.768581087175457
+          ],
+          "macroF1_ci": [
+            0.269230769230769,
+            0.68013468013468
+          ],
+          "kappa_ci": [
+            -0.266666666666666,
+            0.377049180327869
+          ],
+          "kappa_boot_na": 0
+        },
+        "performance": {
+          "n": 18,
+          "tp": 2,
+          "fp": 1,
+          "tn": 13,
+          "fn": 2,
+          "accuracy": 0.833333333333333,
+          "sensitivity_low": 0.5,
+          "specificity_low": 0.928571428571429,
+          "precision_low": 0.666666666666667,
+          "precision_nonlow": 0.866666666666667,
+          "f1_low": 0.571428571428572,
+          "f1_nonlow": 0.896551724137931,
+          "macroF1": 0.733990147783251,
+          "kappa": 0.470588235294118,
+          "accuracy_ci": [
+            0.607779618960843,
+            0.941634231941385
+          ],
+          "macroF1_ci": [
+            0.419354838709677,
+            1
+          ],
+          "kappa_ci": [
+            -0.0975609756097561,
+            1
+          ],
+          "kappa_boot_na": 4
+        },
+        "sequence": {
+          "n": 30,
+          "tp": 15,
+          "fp": 1,
+          "tn": 7,
+          "fn": 7,
+          "accuracy": 0.733333333333333,
+          "sensitivity_low": 0.681818181818182,
+          "specificity_low": 0.875,
+          "precision_low": 0.9375,
+          "precision_nonlow": 0.5,
+          "f1_low": 0.789473684210526,
+          "f1_nonlow": 0.636363636363636,
+          "macroF1": 0.712918660287081,
+          "kappa": 0.44954128440367,
+          "accuracy_ci": [
+            0.555520383048111,
+            0.858173366804037
+          ],
+          "macroF1_ci": [
+            0.523809523809524,
+            0.866086309523809
+          ],
+          "kappa_ci": [
+            0.152502398464983,
+            0.733747447243022
+          ],
+          "kappa_boot_na": 0
+        }
+      },
+      "avgMacroF1": 0.626012916303297,
+      "avgMacroF1_ci": [
+        0.509759975420451,
+        0.717391429961261
+      ]
+    },
+    "full": {
+      "gold_matches_prediction_file": true,
+      "population": {
+        "records": 906,
+        "papers": 127,
+        "kinds": {
+          "K1_included": 793,
+          "K2_refused_by_domain_map": 113,
+          "K3_mapped_outside_scored_set": 0,
+          "K4_invalid_label": 0,
+          "K5_empty_full_text_within_K1": 0
+        },
+        "included_papers": 127,
+        "per_domain": {
+          "sequence": {
+            "n": 125,
+            "papers": 123,
+            "labels": {
+              "low": 82,
+              "high": 18,
+              "unclear": 25
+            }
+          },
+          "allocation": {
+            "n": 125,
+            "papers": 123,
+            "labels": {
+              "low": 63,
+              "high": 18,
+              "unclear": 44
+            }
+          },
+          "performance": {
+            "n": 126,
+            "papers": 99,
+            "labels": {
+              "low": 42,
+              "high": 50,
+              "unclear": 34
+            }
+          },
+          "detection": {
+            "n": 161,
+            "papers": 120,
+            "labels": {
+              "low": 93,
+              "high": 28,
+              "unclear": 40
+            }
+          },
+          "attrition": {
+            "n": 137,
+            "papers": 126,
+            "labels": {
+              "low": 98,
+              "high": 19,
+              "unclear": 20
+            }
+          },
+          "reporting": {
+            "n": 119,
+            "papers": 118,
+            "labels": {
+              "low": 98,
+              "high": 5,
+              "unclear": 16
+            }
+          }
+        },
+        "K2_bias_strings": {
+          "baseline characteristics": 20,
+          "baseline characteristics similar": 1,
+          "baseline comparison concerns": 2,
+          "baseline imbalance": 8,
+          "baseline outcome measurements": 7,
+          "baseline outcome measurements similar": 1,
+          "baseline outcome measurements similar non-rct": 6,
+          "comparability of characteristics": 8,
+          "comparability with rcts randomizing participants": 4,
+          "intervention unlikely to affect data collection": 1,
+          "intervention unlikely to affect data collection (its)": 3,
+          "knowledge of the allocated interventions adequately prevented": 1,
+          "knowledge of the allocated interventions adequately prevented (its)": 3,
+          "loss of clusters": 11,
+          "measurement of outcomes (prospective observational studies)": 3,
+          "protection against contamination": 1,
+          "protection against contamination non-rcts": 6,
+          "recruitment bias": 13,
+          "recruitment bias (for cluster rcts)": 7,
+          "selection of participants into the study (prospective observational studies)": 3,
+          "selective recruitment of participants (cluster-rcts)": 1,
+          "study adequately protected against contamination": 2,
+          "were baseline outcome measurements similar": 1
+        },
+        "K3_bias_strings": [],
+        "K4_bias_strings": []
+      },
+      "perDomain": {
+        "sequence": {
+          "n": 125,
+          "tp": 59,
+          "fp": 6,
+          "tn": 37,
+          "fn": 23,
+          "accuracy": 0.768,
+          "sensitivity_low": 0.719512195121951,
+          "specificity_low": 0.86046511627907,
+          "precision_low": 0.907692307692308,
+          "precision_nonlow": 0.616666666666667,
+          "f1_low": 0.802721088435374,
+          "f1_nonlow": 0.718446601941748,
+          "macroF1": 0.760583845188561,
+          "kappa": 0.530136098509397,
+          "accuracy_ci": [
+            0.686686653431861,
+            0.833332295540476
+          ],
+          "acc3way": 0.616,
+          "kappa3way": 0.321036550865678,
+          "macroF1_ci": [
+            0.678697354096624,
+            0.830916112541477
+          ],
+          "kappa_ci": [
+            0.38016259268128,
+            0.666009235532963
+          ],
+          "kappa_boot_na": 0
+        },
+        "allocation": {
+          "n": 125,
+          "tp": 30,
+          "fp": 6,
+          "tn": 56,
+          "fn": 33,
+          "accuracy": 0.688,
+          "sensitivity_low": 0.476190476190476,
+          "specificity_low": 0.903225806451613,
+          "precision_low": 0.833333333333333,
+          "precision_nonlow": 0.629213483146067,
+          "f1_low": 0.606060606060606,
+          "f1_nonlow": 0.741721854304636,
+          "macroF1": 0.673891230182621,
+          "kappa": 0.378109452736318,
+          "accuracy_ci": [
+            0.602198244259929,
+            0.76259116770574
+          ],
+          "acc3way": 0.52,
+          "kappa3way": 0.222717380039382,
+          "macroF1_ci": [
+            0.585983041865395,
+            0.751589825119237
+          ],
+          "kappa_ci": [
+            0.227969087466997,
+            0.51546667503538
+          ],
+          "kappa_boot_na": 0
+        },
+        "performance": {
+          "n": 126,
+          "tp": 17,
+          "fp": 4,
+          "tn": 80,
+          "fn": 25,
+          "accuracy": 0.76984126984127,
+          "sensitivity_low": 0.404761904761905,
+          "specificity_low": 0.952380952380952,
+          "precision_low": 0.80952380952381,
+          "precision_nonlow": 0.761904761904762,
+          "f1_low": 0.53968253968254,
+          "f1_nonlow": 0.846560846560847,
+          "macroF1": 0.693121693121693,
+          "kappa": 0.408163265306122,
+          "accuracy_ci": [
+            0.689016133980687,
+            0.83469948518765
+          ],
+          "acc3way": 0.515873015873016,
+          "kappa3way": 0.292525773195876,
+          "macroF1_ci": [
+            0.597150081376424,
+            0.778219943368792
+          ],
+          "kappa_ci": [
+            0.237817384890351,
+            0.566112275865505
+          ],
+          "kappa_boot_na": 0
+        },
+        "detection": {
+          "n": 161,
+          "tp": 39,
+          "fp": 18,
+          "tn": 50,
+          "fn": 54,
+          "accuracy": 0.552795031055901,
+          "sensitivity_low": 0.419354838709677,
+          "specificity_low": 0.735294117647059,
+          "precision_low": 0.684210526315789,
+          "precision_nonlow": 0.480769230769231,
+          "f1_low": 0.52,
+          "f1_nonlow": 0.581395348837209,
+          "macroF1": 0.550697674418605,
+          "kappa": 0.144375553587245,
+          "accuracy_ci": [
+            0.475653247208122,
+            0.62747614828268
+          ],
+          "acc3way": 0.422360248447205,
+          "kappa3way": 0.105341778202677,
+          "macroF1_ci": [
+            0.477256543765832,
+            0.626632027610943
+          ],
+          "kappa_ci": [
+            0.0168305034256777,
+            0.283236619704181
+          ],
+          "kappa_boot_na": 0
+        },
+        "attrition": {
+          "n": 137,
+          "tp": 52,
+          "fp": 21,
+          "tn": 18,
+          "fn": 46,
+          "accuracy": 0.510948905109489,
+          "sensitivity_low": 0.530612244897959,
+          "specificity_low": 0.461538461538462,
+          "precision_low": 0.712328767123288,
+          "precision_nonlow": 0.28125,
+          "f1_low": 0.608187134502924,
+          "f1_nonlow": 0.349514563106796,
+          "macroF1": 0.47885084880486,
+          "kappa": -0.00657966882333571,
+          "accuracy_ci": [
+            0.428093724335905,
+            0.593206821860647
+          ],
+          "acc3way": 0.45985401459854,
+          "kappa3way": 0.0200096665055583,
+          "macroF1_ci": [
+            0.400827423167849,
+            0.559962256277126
+          ],
+          "kappa_ci": [
+            -0.156192993334529,
+            0.146917098865143
+          ],
+          "kappa_boot_na": 0
+        },
+        "reporting": {
+          "n": 119,
+          "tp": 62,
+          "fp": 12,
+          "tn": 9,
+          "fn": 36,
+          "accuracy": 0.596638655462185,
+          "sensitivity_low": 0.63265306122449,
+          "specificity_low": 0.428571428571429,
+          "precision_low": 0.837837837837838,
+          "precision_nonlow": 0.2,
+          "f1_low": 0.72093023255814,
+          "f1_nonlow": 0.272727272727273,
+          "macroF1": 0.496828752642706,
+          "kappa": 0.0422535211267606,
+          "accuracy_ci": [
+            0.506812191645833,
+            0.680421013013288
+          ],
+          "acc3way": 0.588235294117647,
+          "kappa3way": 0.0661434977578477,
+          "macroF1_ci": [
+            0.407960199004975,
+            0.58728323699422
+          ],
+          "kappa_ci": [
+            -0.111865759059786,
+            0.206391942438454
+          ],
+          "kappa_boot_na": 0
+        }
+      },
+      "avgMacroF1": 0.608995674059841,
+      "avgMacroF1_ci": [
+        0.572725190245085,
+        0.639898648528066
+      ]
+    },
+    "overlap": {
+      "h2h_papers_in_full": 69,
+      "h2h_records_in_full": 99
+    },
+    "comparison": {
+      "RobotReviewer": {
+        "diff_allocation": -15,
+        "diff_detection": 6.61428571428571,
+        "diff_performance": 29.5990147783251,
+        "diff_sequence": 2.39186602870814,
+        "diff_avg": 5.90129163032974,
+        "app_avg_inside_published_ci": true,
+        "published_avg_inside_app_ci": true,
+        "domains_app_lower": "allocation",
+        "domains_published_point_inside_app_ci": [
+          "allocation",
+          "detection",
+          "performance",
+          "sequence"
+        ],
+        "beats_wording_allowed": false
+      },
+      "GPT-4o": {
+        "diff_allocation": -23.6,
+        "diff_detection": -13.3857142857143,
+        "diff_performance": 31.4990147783251,
+        "diff_sequence": -6.50813397129185,
+        "diff_avg": -2.99870836967025,
+        "app_avg_inside_published_ci": true,
+        "published_avg_inside_app_ci": true,
+        "domains_app_lower": [
+          "allocation",
+          "detection",
+          "sequence"
+        ],
+        "domains_published_point_inside_app_ci": [
+          "detection",
+          "sequence"
+        ],
+        "beats_wording_allowed": false
+      },
+      "Claude-Sonnet-3.5": {
+        "diff_allocation": -17,
+        "diff_detection": -36.7857142857143,
+        "diff_performance": 31.4990147783251,
+        "diff_sequence": 2.49186602870815,
+        "diff_avg": -4.89870836967025,
+        "app_avg_inside_published_ci": true,
+        "published_avg_inside_app_ci": true,
+        "domains_app_lower": [
+          "allocation",
+          "detection"
+        ],
+        "domains_published_point_inside_app_ci": "sequence",
+        "beats_wording_allowed": false
+      },
+      "n_match_table8": true
+    },
+    "d5": {
+      "judge_verdicts": {
+        "D1": [
+          "high",
+          "low",
+          "some"
+        ],
+        "D2": [
+          "high",
+          "low",
+          "some"
+        ],
+        "D3": [
+          "low",
+          "some"
+        ],
+        "D4": [
+          "high",
+          "low",
+          "some"
+        ],
+        "D5": [
+          "high",
+          "low",
+          "some"
+        ]
+      },
+      "prefill_reachable": {
+        "D1": [
+          "high",
+          "low",
+          "some"
+        ],
+        "D2": [
+          "high",
+          "low",
+          "some"
+        ],
+        "D3": [
+          "low",
+          "some"
+        ],
+        "D4": [
+          "low",
+          "some"
+        ],
+        "D5": [
+          "high",
+          "low",
+          "some"
+        ]
+      },
+      "observed_full_test": {
+        "D1": {
+          "high": 9,
+          "low": 33,
+          "some": 85
+        },
+        "D2": {
+          "high": 8,
+          "low": 40,
+          "some": 79
+        },
+        "D3": {
+          "low": 69,
+          "some": 58
+        },
+        "D4": {
+          "low": 43,
+          "some": 84
+        },
+        "D5": {
+          "high": 6,
+          "low": 78,
+          "some": 43
+        },
+        "overall": {
+          "high": 22,
+          "low": 8,
+          "some": 97
+        }
+      },
+      "papers": 127,
+      "controls_ok": 12,
+      "controls_total": 12,
+      "d5_judge_distinct": 3,
+      "d5_observed_distinct": 3
+    }
+  },
+  "gate": {
+    "original": {
+      "checks": {
+        "passed": 2734,
+        "total": 2743
+      },
+      "by_group": {
+        "G1": {
+          "passed": 13,
+          "total": 13
+        },
+        "G2": {
+          "passed": 2015,
+          "total": 2015
+        },
+        "G3": {
+          "passed": 154,
+          "total": 154
+        },
+        "G4": {
+          "passed": 407,
+          "total": 407
+        },
+        "G5": {
+          "passed": 108,
+          "total": 117
+        },
+        "G6": {
+          "passed": 35,
+          "total": 35
+        },
+        "G7": {
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "failing": [
+        "full.performance.fp",
+        "full.performance.tn",
+        "full.performance.accuracy",
+        "full.performance.specificity_low",
+        "full.performance.macroF1",
+        "full.performance.kappa",
+        "full.performance.acc3way",
+        "full.performance.kappa3way",
+        "full.avgMacroF1"
+      ],
+      "planted": {
+        "PD1": true,
+        "PD2": true,
+        "PD3": true,
+        "PD4": true
+      }
+    },
+    "fixed": {
+      "checks": {
+        "passed": 2743,
+        "total": 2743
+      },
+      "by_group": {
+        "G1": {
+          "passed": 13,
+          "total": 13
+        },
+        "G2": {
+          "passed": 2015,
+          "total": 2015
+        },
+        "G3": {
+          "passed": 154,
+          "total": 154
+        },
+        "G4": {
+          "passed": 407,
+          "total": 407
+        },
+        "G5": {
+          "passed": 117,
+          "total": 117
+        },
+        "G6": {
+          "passed": 35,
+          "total": 35
+        },
+        "G7": {
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "failing": [],
+      "planted": {
+        "PD1": true,
+        "PD2": true,
+        "PD3": true,
+        "PD4": true
+      }
+    }
+  }
+}

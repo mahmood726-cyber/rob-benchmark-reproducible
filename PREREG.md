@@ -165,3 +165,13 @@ per variant (`results/original/`, `results/fixed/`); `expected/paper_values.json
 with all checks and the four planted defects. BOTH results are reported: the original page with its pre-registered count
 (not N/N) and the fixed page. The fixed page is required to be N/N; the original is reported, not required to pass.
 No cue weight or pattern was tuned to the benchmark; the only engine change is the negation fix.
+
+### A3 (2 Nov 2026, POST HOC): pre-registered code result, and a harness correction for PD2
+
+The pre-registered code (archive commit 236505b) was run unchanged on baseimage; its logs are in `results/prereg_run/`.
+It printed `GATE CHECKS: 2731/2740 passed` (the 9 G5 failures described in A2) and then stopped with an R error at planted
+defect PD2: dropping one record makes the corpus and the frozen predictions differ in length, and the recomputation asserts equal
+lengths, so the gate script ended before reporting any planted-defect result. Correction (validate.R, after the result): a
+refused recomputation is recorded as a failing check (`G3 recomputation_possible`) instead of ending the run. No metric,
+tolerance or check definition changed. With A2's archive layout the G1 group has 13 instead of 10 checks (both page variants
+are hashed), so the original page's count under the final script is 2734/2743 (the same 9 failures).

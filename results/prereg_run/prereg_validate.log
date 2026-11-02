@@ -1,0 +1,28 @@
+Warning message:
+package 'jsonlite' was built under R version 4.6.1 
+versions: R 4.6.0 | jsonlite 2.0.0 | node v24.13.0 
+ group checks passed
+    G1     10     10
+    G2   2015   2015
+    G3    154    154
+    G4    407    407
+    G5    117    108
+    G6     35     35
+    G7      2      2
+GATE CHECKS: 2731/2740 passed
+failing checks:
+ group                               id  pass
+    G5              full.performance.fp FALSE
+    G5              full.performance.tn FALSE
+    G5        full.performance.accuracy FALSE
+    G5 full.performance.specificity_low FALSE
+    G5         full.performance.macroF1 FALSE
+    G5           full.performance.kappa FALSE
+    G5         full.performance.acc3way FALSE
+    G5       full.performance.kappa3way FALSE
+    G5                  full.avgMacroF1 FALSE
+Error in kinds(corpus, preds, scored) : 
+  length(corpus) == length(preds) is not TRUE
+Calls: gate -> compute_all -> score_set -> kinds -> stopifnot
+Execution halted
+prereg_validate_rc=1 

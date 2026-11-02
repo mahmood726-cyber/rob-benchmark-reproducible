@@ -1,0 +1,98 @@
+{
+  "original": {
+    "checks": {
+      "passed": 2734,
+      "total": 2743
+    },
+    "by_group": {
+      "G1": {
+        "passed": 13,
+        "total": 13
+      },
+      "G2": {
+        "passed": 2015,
+        "total": 2015
+      },
+      "G3": {
+        "passed": 154,
+        "total": 154
+      },
+      "G4": {
+        "passed": 407,
+        "total": 407
+      },
+      "G5": {
+        "passed": 108,
+        "total": 117
+      },
+      "G6": {
+        "passed": 35,
+        "total": 35
+      },
+      "G7": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "failing": [
+      "full.performance.fp",
+      "full.performance.tn",
+      "full.performance.accuracy",
+      "full.performance.specificity_low",
+      "full.performance.macroF1",
+      "full.performance.kappa",
+      "full.performance.acc3way",
+      "full.performance.kappa3way",
+      "full.avgMacroF1"
+    ],
+    "planted": {
+      "PD1": true,
+      "PD2": true,
+      "PD3": true,
+      "PD4": true
+    }
+  },
+  "fixed": {
+    "checks": {
+      "passed": 2743,
+      "total": 2743
+    },
+    "by_group": {
+      "G1": {
+        "passed": 13,
+        "total": 13
+      },
+      "G2": {
+        "passed": 2015,
+        "total": 2015
+      },
+      "G3": {
+        "passed": 154,
+        "total": 154
+      },
+      "G4": {
+        "passed": 407,
+        "total": 407
+      },
+      "G5": {
+        "passed": 117,
+        "total": 117
+      },
+      "G6": {
+        "passed": 35,
+        "total": 35
+      },
+      "G7": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "failing": [],
+    "planted": {
+      "PD1": true,
+      "PD2": true,
+      "PD3": true,
+      "PD4": true
+    }
+  }
+}

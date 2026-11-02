@@ -1,0 +1,4 @@
+Warning message:
+package 'jsonlite' was built under R version 4.6.1 
+predict.cjs: h2h 99 records, full 906 records -> <prereg_run>\results
+expected/paper_values.json written

@@ -1,0 +1,285 @@
+{
+ "engine_patched_d5_constant": false,
+ "judge_enumeration": {
+  "D1": {
+   "questions": [
+    "1.1",
+    "1.2",
+    "1.3"
+   ],
+   "combinations": 125,
+   "verdict_counts": {
+    "high": 98,
+    "low": 12,
+    "some": 15
+   }
+  },
+  "D2": {
+   "questions": [
+    "2.1",
+    "2.2",
+    "2.5"
+   ],
+   "combinations": 125,
+   "verdict_counts": {
+    "some": 57,
+    "high": 50,
+    "low": 18
+   }
+  },
+  "D3": {
+   "questions": [
+    "3.1",
+    "3.2"
+   ],
+   "combinations": 25,
+   "verdict_counts": {
+    "low": 16,
+    "some": 9
+   }
+  },
+  "D4": {
+   "questions": [
+    "4.1",
+    "4.3"
+   ],
+   "combinations": 25,
+   "verdict_counts": {
+    "high": 10,
+    "some": 9,
+    "low": 6
+   }
+  },
+  "D5": {
+   "questions": [
+    "5.1",
+    "5.2"
+   ],
+   "combinations": 25,
+   "verdict_counts": {
+    "high": 10,
+    "low": 4,
+    "some": 11
+   }
+  }
+ },
+ "observed_on_full_test_papers": {
+  "papers": 127,
+  "verdict_counts": {
+   "D1": {
+    "some": 85,
+    "low": 33,
+    "high": 9
+   },
+   "D2": {
+    "some": 79,
+    "low": 40,
+    "high": 8
+   },
+   "D3": {
+    "some": 58,
+    "low": 69
+   },
+   "D4": {
+    "low": 43,
+    "some": 84
+   },
+   "D5": {
+    "low": 78,
+    "some": 43,
+    "high": 6
+   },
+   "overall": {
+    "some": 97,
+    "high": 22,
+    "low": 8
+   }
+  }
+ },
+ "controls": {
+  "selfchecks": [
+   {
+    "id": "__control_sequence_low",
+    "text": "Allocation used a table of random numbers.",
+    "ok": true,
+    "got": {
+     "sequence": "low",
+     "allocation": "unclear",
+     "performance": "unclear",
+     "detection": "unclear",
+     "attrition": "unclear",
+     "reporting": "unclear"
+    }
+   },
+   {
+    "id": "__control_sequence_high",
+    "text": "Patients were assigned by an odd or even rule.",
+    "ok": true,
+    "got": {
+     "sequence": "high",
+     "allocation": "unclear",
+     "performance": "unclear",
+     "detection": "unclear",
+     "attrition": "unclear",
+     "reporting": "unclear"
+    }
+   },
+   {
+    "id": "__control_allocation_low",
+    "text": "Opaque sealed envelopes were used.",
+    "ok": true,
+    "got": {
+     "sequence": "unclear",
+     "allocation": "low",
+     "performance": "unclear",
+     "detection": "unclear",
+     "attrition": "unclear",
+     "reporting": "unclear"
+    }
+   },
+   {
+    "id": "__control_allocation_high",
+    "text": "An open allocation schedule was used.",
+    "ok": true,
+    "got": {
+     "sequence": "unclear",
+     "allocation": "high",
+     "performance": "unclear",
+     "detection": "unclear",
+     "attrition": "unclear",
+     "reporting": "unclear"
+    }
+   },
+   {
+    "id": "__control_performance_low",
+    "text": "Participants were blinded.",
+    "ok": true,
+    "got": {
+     "sequence": "unclear",
+     "allocation": "unclear",
+     "performance": "low",
+     "detection": "unclear",
+     "attrition": "unclear",
+     "reporting": "unclear"
+    }
+   },
+   {
+    "id": "__control_performance_high",
+    "text": "There was no blinding of participants.",
+    "ok": true,
+    "got": {
+     "sequence": "unclear",
+     "allocation": "unclear",
+     "performance": "high",
+     "detection": "unclear",
+     "attrition": "unclear",
+     "reporting": "unclear"
+    }
+   },
+   {
+    "id": "__control_detection_low",
+    "text": "Outcome assessors were blinded.",
+    "ok": true,
+    "got": {
+     "sequence": "unclear",
+     "allocation": "unclear",
+     "performance": "unclear",
+     "detection": "low",
+     "attrition": "unclear",
+     "reporting": "unclear"
+    }
+   },
+   {
+    "id": "__control_detection_high",
+    "text": "Outcome assessors were aware of allocation.",
+    "ok": true,
+    "got": {
+     "sequence": "unclear",
+     "allocation": "unclear",
+     "performance": "unclear",
+     "detection": "high",
+     "attrition": "unclear",
+     "reporting": "unclear"
+    }
+   },
+   {
+    "id": "__control_attrition_low",
+    "text": "Analysis was by intention-to-treat.",
+    "ok": true,
+    "got": {
+     "sequence": "unclear",
+     "allocation": "unclear",
+     "performance": "unclear",
+     "detection": "unclear",
+     "attrition": "low",
+     "reporting": "unclear"
+    }
+   },
+   {
+    "id": "__control_attrition_high",
+    "text": "There was differential dropout.",
+    "ok": true,
+    "got": {
+     "sequence": "unclear",
+     "allocation": "unclear",
+     "performance": "unclear",
+     "detection": "unclear",
+     "attrition": "high",
+     "reporting": "unclear"
+    }
+   },
+   {
+    "id": "__control_reporting_low",
+    "text": "The trial was registered as NCT01234567.",
+    "ok": true,
+    "got": {
+     "sequence": "unclear",
+     "allocation": "unclear",
+     "performance": "unclear",
+     "detection": "unclear",
+     "attrition": "unclear",
+     "reporting": "low"
+    }
+   },
+   {
+    "id": "__control_reporting_high",
+    "text": "The primary outcome was changed during the trial.",
+    "ok": true,
+    "got": {
+     "sequence": "unclear",
+     "allocation": "unclear",
+     "performance": "unclear",
+     "detection": "unclear",
+     "attrition": "unclear",
+     "reporting": "high"
+    }
+   }
+  ],
+  "grid_texts": 729,
+  "prefill_reachable": {
+   "D1": {
+    "low": 81,
+    "high": 405,
+    "some": 243
+   },
+   "D2": {
+    "low": 162,
+    "high": 243,
+    "some": 324
+   },
+   "D3": {
+    "low": 243,
+    "some": 486
+   },
+   "D4": {
+    "low": 243,
+    "some": 486
+   },
+   "D5": {
+    "low": 243,
+    "high": 243,
+    "some": 243
+   }
+  }
+ }
+}

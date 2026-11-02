@@ -123,3 +123,23 @@ Gate result is reported with planted-defect results as k/4 rejected.
   "License for Dataset: Creative Commons Attribution-NonCommercial 4.0 International"). RoBBR code: MIT. RoBBR paper: CC BY 4.0.
 - RobotReviewer: GPL-3.0 (github.com/ijmarshall/robotreviewer `LICENSE.txt`).
 - RoBBR is NOT CC BY: it does not qualify as a worked-example source under the lane rule; no worked example is drawn from it.
+
+## Amendments
+
+### A1 (2 Nov 2026, before any result): implementation details fixed before the first run
+
+- Bootstrap draw order: one `set.seed(20261102, kind = "Mersenne-Twister", normal.kind = "Inversion", sample.kind = "Rejection")`
+  per corpus set; domains in the order allocation, detection, performance, sequence (head-to-head) and sequence, allocation,
+  performance, detection, attrition, reporting (full test); for each domain all 2000 index vectors `sample.int(n, n, TRUE)` are drawn
+  in turn; Average_b = mean of the domains' Macro-F1_b; percentile interval = `quantile(type = 7)`.
+- G1 also checks the sha256 of the decompressed corpus content against the RoBBR values in section 1.
+- G2 also requires the regenerated `d5_check.json` to be identical to the frozen one, and the gold label copied into the prediction
+  files to equal the corpus label for every record.
+- G5 rounding: JavaScript `toFixed` is round-half-up on the exact decimal expansion of the double; implemented in R as `js_tofixed`.
+  The original benchmark's Average is the mean of the already-rounded per-domain Macro-F1s, rounded again; G5 reproduces that.
+  The original `n` (head-to-head) is the total number of records in the file; the original `recordsUsed` (full test) counts every
+  record with a mapped domain whatever its label (K1 + K4). The original scores a K4 (invalid) label as non-low; this lane excludes
+  K4 records from the metrics, so if K4 > 0, G5 can fail for that reason, which is then reported.
+- Harness: only the page's `<script src>` files are executed (`../shared/rob-core.js`, `../shared/ma-studies-v1.js`); the inline
+  UI script is not executed (it renders the page and calls `window.RobCore`; it does not alter the engine).
+- PD4 is implemented by inserting `return "some";` at the top of the D5 judge in memory (the frozen engine file is not changed).

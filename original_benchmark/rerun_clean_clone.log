@@ -1,0 +1,29 @@
+﻿
+================ allmeta /rob/ ÔÇö Risk-of-Bias benchmark ================
+Engine: shared/rob-core.js (rob-core-v1) ÔÇö deterministic, Cochrane-Handbook rules, no training on test.
+
+--- HEAD-TO-HEAD vs RobotReviewer (RoBBR Table 8 subset, n=99) ---
+Binary judgment (low vs high/unclear), metric = Macro-F1 (%). Higher is better.
+
+Domain                n    allmeta   RobotRev  GPT-4o   Sonnet3.5 ╬ö vs RR
+Allocation conceal    32   60        75        83.6     77        -15.0
+Blinding (outcome)    19   45.7      39.1      59.1     82.5      +6.6
+Blinding (particip.)  18   73.4      43.8      41.9     41.9      +29.6
+Random sequence gen   30   71.3      68.9      77.8     68.8      +2.4
+AVERAGE                    62.6      56.7      65.6     67.5      +5.9
+
+VERDICT (avg Macro-F1): allmeta 62.6 vs RobotReviewer 56.7 (┬▒8.4)  ->  BEATS RobotReviewer.
+
+--- FULL Cochrane test, 6 canonical domains (n_used=793/906) ---
+Domain                n    Acc%   Sens(low)  Spec(low)  MacroF1  kappa   3wayAcc  3way-k
+Random sequence gen   125  76.8   72         86         76.1     0.53    61.6     0.321
+Allocation conceal    125  68.8   47.6       90.3       67.4     0.378   52       0.223
+Blinding (particip.)  126  73.8   40.5       90.5       66.5     0.344   48.4     0.248
+Blinding (outcome)    161  55.3   41.9       73.5       55.1     0.144   42.2     0.105
+Incomplete data       137  51.1   53.1       46.2       47.9     -0.007  46       0.02
+Selective reporting   119  59.7   63.3       42.9       49.7     0.042   58.8     0.066
+avg Macro-F1               = 60.4
+
+========================================================================
+
+Wrote ..\rerun_original.json

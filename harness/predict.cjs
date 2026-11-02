@@ -1,5 +1,5 @@
 // Re-run the rob page's engine over the frozen RoBBR corpora.
-//   node harness/predict.cjs <outDir> [--d5-constant]
+//   node harness/predict.cjs <outDir> [--app app/fixed] [--h2h file] [--full file] [--d5-constant]
 // Writes predictions_h2h.json, predictions_full.json, node_metrics.json, d5_check.json.
 "use strict";
 const fs = require("fs");
@@ -8,12 +8,12 @@ const zlib = require("zlib");
 const { loadPage } = require("./load_page.cjs");
 
 const ROOT = path.resolve(__dirname, "..");
-const APP = path.join(ROOT, "app");
-const outDir = path.resolve(process.argv[2] || path.join(ROOT, "results"));
+const outDir = path.resolve(process.argv[2] || path.join(ROOT, "results", "original"));
 const D5_CONSTANT = process.argv.includes("--d5-constant");   // planted defect PD4 only
 const corpusArg = (name, def) => { const i = process.argv.indexOf(name); return i >= 0 ? path.resolve(process.argv[i + 1]) : def; };
 const H2H = corpusArg("--h2h", path.join(ROOT, "corpus", "Main_task_Cochrane_test_RobotReviewer_subset.json.gz"));
 const FULL = corpusArg("--full", path.join(ROOT, "corpus", "Main_task_Cochrane_test.json.gz"));
+const APP = corpusArg("--app", path.join(ROOT, "app", "original"));   // app/original or app/fixed
 
 function patchD5(code) {
   const a = code.indexOf('id: "D5", name: "Selection of the reported result"');

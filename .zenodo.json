@@ -1,0 +1,14 @@
+{
+  "title": "Automated risk-of-bias suggestions in the browser: frozen benchmark archive (rob-benchmark-reproducible)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Pre-registered reproduction of the allmeta rob web page's risk-of-bias suggestion engine on the RoBBR Cochrane test set and its RobotReviewer subset, compared with RobotReviewer's published RoBBR Table 8 results. The two RoBBR corpus files are CC BY-NC 4.0 (see corpus/SOURCE.md). Validated source: <ALLMETA_RELEASE> (<ALLMETA_RELEASE_DOI>).",
+  "creators": [
+    {"name": "Ahmad, Mahmood"}, {"name": "Ahmed, Sheheryaar"}, {"name": "Oyewole, Arun"},
+    {"name": "Muhumuza, Christine"}, {"name": "Woo, Andrew"}
+  ],
+  "related_identifiers": [
+    {"identifier": "<ALLMETA_RELEASE_DOI>", "relation": "isSupplementTo", "scheme": "doi"}
+  ]
+}

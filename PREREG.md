@@ -143,3 +143,25 @@ Gate result is reported with planted-defect results as k/4 rejected.
 - Harness: only the page's `<script src>` files are executed (`../shared/rob-core.js`, `../shared/ma-studies-v1.js`); the inline
   UI script is not executed (it renders the page and calls `window.RobCore`; it does not alter the engine).
 - PD4 is implemented by inserting `return "some";` at the top of the D5 judge in memory (the frozen engine file is not changed).
+
+### A2 (2 Nov 2026, POST HOC - after seeing the first gate result): corrected page added as a second variant
+
+Reason. The pre-registered gate on the original page (allmeta 72fe82d) gave 2731/2740: all 9 failures are G5 checks on the
+full-test "Blinding of participants and personnel" domain and the full-test average, where the allmeta committed
+`rob-benchmark-results.json` (fp 4, tn 80; Macro-F1 69.3; average 60.9) does not equal a re-run of the committed engine (fp 8, tn 76;
+66.5; 60.4). The repository's own `run_rob_benchmark.mjs`, run unchanged from a clean clone, gives the same 66.5 / 60.4
+(`original_benchmark/rerun_clean_clone.log`). Root cause, found by listing the 4 extra false "low" records: the negation guard reads
+only the 28 characters BEFORE a match, but the cue "participants ... blinded" spans a gap that can contain the negation
+("Field workers and participants were not blinded", 10.1186/1475-2875-13-208; "Participants and field staff were not blinded",
+10.1371/journal.pntd.0007323), so the engine suggested LOW risk where the paper states participants were not blinded.
+
+Change. A failing unit test was committed first (allmeta local branch `f1000/p39-rob`, commit 575d91e; 3 failures on 72fe82d), then
+the fix (commit 45a6d1a: a negation word inside the matched span of a `neg:true` cue skips that cue). With the fix the full-test
+numbers equal the committed results file exactly; the head-to-head set is unchanged (0 of 99 predictions change).
+
+Archive changes. `app/` becomes `app/original/` (72fe82d, pre-registered) and `app/fixed/` (45a6d1a; only `shared/rob-core.js`
+differs, sha256 af85e829e7f8741d9144fe27d3282c9fd54bd653eace725da0960ec7c87d8ba6); `app/fix.patch` is the diff. Results are kept
+per variant (`results/original/`, `results/fixed/`); `expected/paper_values.json` holds both. The gate is run on both variants
+with all checks and the four planted defects. BOTH results are reported: the original page with its pre-registered count
+(not N/N) and the fixed page. The fixed page is required to be N/N; the original is reported, not required to pass.
+No cue weight or pattern was tuned to the benchmark; the only engine change is the negation fix.

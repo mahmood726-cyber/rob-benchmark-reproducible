@@ -28,7 +28,8 @@ run_node <- function(outdir, extra = character()) {
 }
 
 # ---------------------------------------------------------------------------------------------------------------
-gate <- function(h2h_gz, full_gz, frozen, regen) {
+gate <- function(variant, h2h_gz, full_gz, frozen, regen) {
+  exv <- ex[[variant]]
   # frozen: list(pH, pF, nm, d5) as committed in results/ (possibly perturbed); regen: run_node() output
   ck <- list(); add <- function(g, id, pass) ck[[length(ck) + 1]] <<- data.frame(group = g, id = id, pass = isTRUE(pass))
   # G1 frozen-input hashes
@@ -50,7 +51,9 @@ gate <- function(h2h_gz, full_gz, frozen, regen) {
   add("G2", "d5_check_regenerated_identical", identical(toJSON(regen$d5, auto_unbox = TRUE, digits = NA), toJSON(frozen$d5, auto_unbox = TRUE, digits = NA)))
   # recompute everything in R from frozen inputs
   hc <- read_corpus(h2h_gz); fc <- read_corpus(full_gz)
-  R <- compute_all(hc, fc, frozen$pH, frozen$pF, frozen$d5)
+  R <- tryCatch(compute_all(hc, fc, frozen$pH, frozen$pF, frozen$d5), error = function(e) { cat("  recomputation refused:", conditionMessage(e), "
+"); NULL })
+  if (is.null(R)) { add("G3", "recomputation_possible", FALSE); return(do.call(rbind, ck)) }
   add("G2", "gold_in_prediction_files_h2h", R$h2h$gold_matches_prediction_file)
   add("G2", "gold_in_prediction_files_full", R$full$gold_matches_prediction_file)
   # G3 R metrics vs Node metrics
@@ -63,7 +66,7 @@ gate <- function(h2h_gz, full_gz, frozen, regen) {
     add("G3", paste(set, "avgMacroF1", sep = "."), near(frozen$nm[[set]]$avgMacroF1, R[[set]]$avgMacroF1))
   }
   # G4 paper values (all but the gate block)
-  exf <- flatten(ex[names(R)]); rf <- flatten(roundtrip(R))
+  exf <- flatten(exv[names(R)]); rf <- flatten(roundtrip(R))
   for (k in union(names(exf), names(rf))) {
     a <- rf[[k]]; e <- exf[[k]]
     if (is.null(a) && is.null(e)) next
@@ -99,53 +102,65 @@ gate <- function(h2h_gz, full_gz, frozen, regen) {
   do.call(rbind, ck)
 }
 
-frozen_files <- file.path("results", c("predictions_h2h.json", "predictions_full.json", "node_metrics.json", "d5_check.json"))
-FZ <- list(pH = fromJSON(frozen_files[1], simplifyVector = FALSE), pF = fromJSON(frozen_files[2], simplifyVector = FALSE),
-           nm = fromJSON(frozen_files[3], simplifyVector = FALSE), d5 = fromJSON(frozen_files[4], simplifyVector = FALSE))
-td <- tempfile("p39regen"); dir.create(td)
-RG <- run_node(td)
-main <- gate(H2H_GZ, FULL_GZ, FZ, RG)
-write.csv(main, "results/checks.csv", row.names = FALSE)
-summ <- aggregate(cbind(checks = 1, passed = as.integer(pass)) ~ group, data = main, FUN = sum)
-write.csv(summ, "results/checks_by_group.csv", row.names = FALSE)
-print(summ, row.names = FALSE)
-cat(sprintf("GATE CHECKS: %d/%d passed\n", sum(main$pass), nrow(main)))
-if (any(!main$pass)) { cat("failing checks:\n"); print(head(main[!main$pass, ], 40), row.names = FALSE) }
-status <- if (all(main$pass)) 0L else 1L
-
-## Planted defects: each must add failures to the baseline gate
-nb <- sum(!main$pass); plants <- list()
-# PD1 flip one app judgement (first h2h allocation record)
-P <- FZ; i1 <- which(vapply(P$pH, function(p) identical(p$domain, "allocation"), TRUE))[1]
-P$pH[[i1]]$pred <- if (identical(P$pH[[i1]]$pred, "low")) "high" else "low"
-plants$PD1 <- gate(H2H_GZ, FULL_GZ, P, RG)
-# PD2 drop one study (first h2h record) from a copy of the corpus; engine re-run on the copy
-hc <- read_corpus(H2H_GZ); tmpgz <- tempfile(fileext = ".json.gz"); con <- gzfile(tmpgz, "wb")
-writeChar(as.character(toJSON(hc[-1], auto_unbox = TRUE, digits = NA, null = "null")), con, eos = NULL); close(con)
-td2 <- tempfile("p39pd2"); dir.create(td2); RG2 <- run_node(td2, c("--h2h", shQuote(tmpgz)))
-plants$PD2 <- gate(tmpgz, FULL_GZ, FZ, RG2)
-# PD3 perturb one app value by 1e-8 relative (Node-side h2h allocation Macro-F1)
-P <- FZ; P$nm$h2h$perDomain$allocation$macroF1 <- P$nm$h2h$perDomain$allocation$macroF1 * (1 + 1e-8)
-plants$PD3 <- gate(H2H_GZ, FULL_GZ, P, RG)
-# PD4 constant D5 judge in a copy of the engine (patched in memory by the harness)
-td4 <- tempfile("p39pd4"); dir.create(td4); RG4 <- run_node(td4, "--d5-constant")
-P <- FZ; P$d5 <- RG4$d5
-plants$PD4 <- gate(H2H_GZ, FULL_GZ, P, RG4)
+read_frozen <- function(dir) { f <- file.path(dir, c("predictions_h2h.json", "predictions_full.json", "node_metrics.json", "d5_check.json"))
+  list(pH = fromJSON(f[1], simplifyVector = FALSE), pF = fromJSON(f[2], simplifyVector = FALSE),
+       nm = fromJSON(f[3], simplifyVector = FALSE), d5 = fromJSON(f[4], simplifyVector = FALSE)) }
+status <- 0L; counts <- list()
 desc <- c(PD1 = "flip one app judgement", PD2 = "drop one study", PD3 = "app Macro-F1 x (1+1e-8)", PD4 = "constant D5 judge")
-rej <- c()
-for (nm in names(plants)) { ch <- plants[[nm]]; nf <- sum(!ch$pass); r <- nf > nb; rej[nm] <- r
-  grp <- paste(unique(ch$group[!ch$pass]), collapse = ",")
-  cat(sprintf("planted %s (%s): %s (%d failing checks; groups %s)\n", nm, desc[[nm]], if (r) "REJECTED" else "NOT REJECTED", nf, grp))
-  if (!r) status <- 1L }
-cat(sprintf("PLANTED DEFECTS: %d/%d rejected\n", sum(rej), length(rej)))
-counts <- list(checks = list(passed = sum(main$pass), total = nrow(main)),
-               by_group = setNames(lapply(seq_len(nrow(summ)), function(i) list(passed = summ$passed[i], total = summ$checks[i])), summ$group),
-               planted = as.list(rej))
+for (variant in c("original", "fixed")) {
+  cat(sprintf("
+=== %s page (app/%s) ===
+", variant, variant))
+  app <- c("--app", file.path("app", variant))
+  FZ <- read_frozen(file.path("results", variant))
+  td <- tempfile("p39regen"); dir.create(td); RG <- run_node(td, app)
+  main <- gate(variant, H2H_GZ, FULL_GZ, FZ, RG)
+  write.csv(main, file.path("results", variant, "checks.csv"), row.names = FALSE)
+  summ <- aggregate(cbind(checks = 1, passed = as.integer(pass)) ~ group, data = main, FUN = sum)
+  write.csv(summ, file.path("results", variant, "checks_by_group.csv"), row.names = FALSE)
+  print(summ, row.names = FALSE)
+  cat(sprintf("%s GATE CHECKS: %d/%d passed
+", variant, sum(main$pass), nrow(main)))
+  if (any(!main$pass)) { cat("failing checks:
+"); print(head(main[!main$pass, ], 40), row.names = FALSE) }
+  if (variant == "fixed" && !all(main$pass)) status <- 1L
+  ## Planted defects: each must add failures to this variant's baseline
+  nb <- sum(!main$pass); plants <- list()
+  P <- FZ; i1 <- which(vapply(P$pH, function(p) identical(p$domain, "allocation"), TRUE))[1]
+  P$pH[[i1]]$pred <- if (identical(P$pH[[i1]]$pred, "low")) "high" else "low"
+  plants$PD1 <- gate(variant, H2H_GZ, FULL_GZ, P, RG)
+  hc <- read_corpus(H2H_GZ); tmpgz <- tempfile(fileext = ".json.gz"); con <- gzfile(tmpgz, "wb")
+  writeChar(as.character(toJSON(hc[-1], auto_unbox = TRUE, digits = NA, null = "null")), con, eos = NULL); close(con)
+  td2 <- tempfile("p39pd2"); dir.create(td2); RG2 <- run_node(td2, c(app, "--h2h", shQuote(tmpgz)))
+  plants$PD2 <- gate(variant, tmpgz, FULL_GZ, FZ, RG2)
+  P <- FZ; P$nm$h2h$perDomain$allocation$macroF1 <- P$nm$h2h$perDomain$allocation$macroF1 * (1 + 1e-8)
+  plants$PD3 <- gate(variant, H2H_GZ, FULL_GZ, P, RG)
+  td4 <- tempfile("p39pd4"); dir.create(td4); RG4 <- run_node(td4, c(app, "--d5-constant"))
+  P <- FZ; P$d5 <- RG4$d5
+  plants$PD4 <- gate(variant, H2H_GZ, FULL_GZ, P, RG4)
+  rej <- c()
+  for (nm in names(plants)) { ch <- plants[[nm]]; nf <- sum(!ch$pass); r <- nf > nb; rej[nm] <- r
+    grp <- paste(unique(ch$group[!ch$pass & !(ch$id %in% main$id[!main$pass])]), collapse = ",")
+    cat(sprintf("planted %s (%s): %s (%d failing checks; new failures in %s)
+", nm, desc[[nm]], if (r) "REJECTED" else "NOT REJECTED", nf, grp))
+    if (!r) status <- 1L }
+  cat(sprintf("%s PLANTED DEFECTS: %d/%d rejected
+", variant, sum(rej), length(rej)))
+  counts[[variant]] <- list(checks = list(passed = sum(main$pass), total = nrow(main)),
+    by_group = setNames(lapply(seq_len(nrow(summ)), function(i) list(passed = summ$passed[i], total = summ$checks[i])), summ$group),
+    failing = as.list(main$id[!main$pass]), planted = as.list(rej))
+}
 writeLines(toJSON(counts, auto_unbox = TRUE, pretty = TRUE), "results/gate_counts.json")
 if (!is.null(ex$gate)) {
   same <- identical(toJSON(ex$gate, auto_unbox = TRUE), toJSON(counts, auto_unbox = TRUE))
-  cat("expected/paper_values.json gate counts:", if (same) "MATCH" else "MISMATCH", "\n")
+  cat("expected/paper_values.json gate counts:", if (same) "MATCH" else "MISMATCH", "
+")
   if (!same) status <- 1L
-} else { cat("expected/paper_values.json has no gate block\n"); status <- 1L }
-cat(if (status == 0) "GATE PASS\n" else "GATE FAIL\n")
+} else { cat("expected/paper_values.json has no gate block
+"); status <- 1L }
+cat("(original page: pre-registered result, expected NOT N/N - see PREREG A2; fixed page must be N/N)
+")
+cat(if (status == 0) "GATE PASS
+" else "GATE FAIL
+")
 quit(status = status)

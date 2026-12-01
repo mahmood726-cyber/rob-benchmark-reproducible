@@ -119,4 +119,4 @@ reach "high". Both can only under-state risk until the reviewer overrides them. 
 Archive tooling and allmeta snapshot: MIT (`LICENSE`). RoBBR corpus files: CC BY-NC 4.0 (non-commercial; see
 `corpus/SOURCE.md`). RoBBR paper: CC BY 4.0. RobotReviewer software: GPL-3.0 (not included).
 
-Cite the validated source via the allmeta release <ALLMETA_RELEASE> (<ALLMETA_RELEASE_DOI>).
+Cite the validated source via the allmeta release v1.10.0 (https://github.com/mahmood726-cyber/allmeta/releases/tag/v1.10.0; DOI 10.5281/zenodo.24515927). The validated bytes are allmeta commit 72fe82d31b63b7ff3b2a1c8f32d864ae59d9e3d1 (original) and the correction 45a6d1a, merged upstream as d452ee7ff17876bf3be8ec95802fb9f12332d770 (pull request #507); both are ancestors of v1.10.0, which is not byte-identical to the validated pages. See the paper's refreeze trace (13 Nov 2026).

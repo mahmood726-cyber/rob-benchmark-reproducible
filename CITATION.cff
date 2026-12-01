@@ -19,7 +19,7 @@ authors:
 references:
   - type: software
     title: "allmeta"
-    notes: "Validated source: <ALLMETA_RELEASE> (<ALLMETA_RELEASE_DOI>), commit 72fe82d31b63b7ff3b2a1c8f32d864ae59d9e3d1 (original page) and local branch f1000/p39-rob commit 45a6d1a (corrected page)"
+    notes: "Validated source: allmeta release v1.10.0 (10.5281/zenodo.24515927; cited, not byte-identical to the validated pages), commit 72fe82d31b63b7ff3b2a1c8f32d864ae59d9e3d1 (original page) and local branch f1000/p39-rob commit 45a6d1a (corrected page), merged upstream as d452ee7ff17876bf3be8ec95802fb9f12332d770 (pull request #507), an ancestor of v1.10.0"
   - type: dataset
     title: "RoBBR: Measuring Risk of Bias in Biomedical Reports"
     notes: "Hugging Face RoBBR-Benchmark/RoBBR commit 690b5351baae2afb90a0911b496ca902108352c6; CC BY-NC 4.0"

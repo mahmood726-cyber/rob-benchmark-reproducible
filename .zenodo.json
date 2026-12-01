@@ -3,12 +3,12 @@
   "upload_type": "software",
   "version": "1.0.0",
   "license": "MIT",
-  "description": "Pre-registered reproduction of the allmeta rob web page's risk-of-bias suggestion engine on the RoBBR Cochrane test set and its RobotReviewer subset, compared with RobotReviewer's published RoBBR Table 8 results. The two RoBBR corpus files are CC BY-NC 4.0 (see corpus/SOURCE.md). Validated source: <ALLMETA_RELEASE> (<ALLMETA_RELEASE_DOI>).",
+  "description": "Pre-registered reproduction of the allmeta rob web page's risk-of-bias suggestion engine on the RoBBR Cochrane test set and its RobotReviewer subset, compared with RobotReviewer's published RoBBR Table 8 results. The two RoBBR corpus files are CC BY-NC 4.0 (see corpus/SOURCE.md). Validated source: allmeta commit 72fe82d3 (original page) and the correction 45a6d1a, merged upstream as d452ee7f (pull request #507); both are ancestors of allmeta release v1.10.0 (DOI 10.5281/zenodo.24515927), which is cited and is not byte-identical to the validated pages.",
   "creators": [
     {"name": "Ahmad, Mahmood"}, {"name": "Ahmed, Sheheryaar"}, {"name": "Oyewole, Arun"},
     {"name": "Muhumuza, Christine"}, {"name": "Woo, Andrew"}
   ],
   "related_identifiers": [
-    {"identifier": "<ALLMETA_RELEASE_DOI>", "relation": "isSupplementTo", "scheme": "doi"}
+    {"identifier": "10.5281/zenodo.24515927", "relation": "isSupplementTo", "scheme": "doi"}
   ]
 }
